@@ -71,5 +71,5 @@ INSERT INTO experience (entry_type, title, organization, start_date, end_date, d
 INSERT INTO projects (title, description, tech_stack, project_url, project_date) VALUES
 ('Dynamic Portfolio Website', 'A portfolio whose content is managed from a secure admin dashboard.', 'PHP, MySQL, CSS', NULL, '2026-12-01');
 
--- Admin login: username "admin", password "password123" (bcrypt hash from password_hash())
-INSERT INTO users (username, password) VALUES ('admin', '$2y$10$Yx7wQe3kLmN9pRtUvWzA1ecOx/vAt6721tJ4DzmXU7oDcwHgcflkW');
+-- Admin login: username "2410848"; replace the password hash with your own secure bcrypt hash before importing.
+INSERT INTO users (username, password) VALUES ('2410848', '$2y$10$Yx7wQe3kLmN9pRtUvWzA1ecOx/vAt6721tJ4DzmXU7oDcwHgcflkW');

@@ -473,3 +473,45 @@
 @media (prefers-reduced-motion: reduce) {
   .contact-photo { animation: none !important; }
 }
+
+
+/* CONTACT PORTRAIT FIX — only affects the small portrait in the Contact section.
+   Keep the source image sharp, crop it cleanly to a true circle, and preserve the glow. */
+.contact-section {
+  padding-top: 52px;
+  padding-bottom: 48px;
+}
+.contact-photo {
+  width: 160px;
+  height: 160px;
+  aspect-ratio: 1 / 1;
+  overflow: visible;
+  border-radius: 50%;
+  flex: 0 0 160px;
+}
+.contact-photo img {
+  position: absolute;
+  inset: 5px;
+  display: block;
+  width: calc(100% - 10px);
+  height: calc(100% - 10px);
+  max-width: none;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 18%;
+  clip-path: circle(50% at 50% 50%);
+  image-rendering: auto;
+  filter: saturate(.9) contrast(1.04);
+}
+@media (max-width: 900px) {
+  .contact-photo { width: 160px; height: 160px; flex-basis: 160px; }
+}
+@media (max-width: 620px) {
+  .contact-section { padding-top: 42px; padding-bottom: 44px; }
+  .contact-photo {
+    width: min(38vw, 150px);
+    height: min(38vw, 150px);
+    flex-basis: auto;
+  }
+  .contact-photo img { inset: 4px; width: calc(100% - 8px); height: calc(100% - 8px); }
+}

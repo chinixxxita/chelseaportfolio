@@ -37,7 +37,7 @@ require __DIR__ . '/includes/header.php';
 
     <div class="form-row">
         <div>
-            <label for="project_url">Project URL</label>
+            <label for="project_url">Project URL <span class="muted">(clickable from your portfolio)</span></label>
             <input type="url" id="project_url" name="project_url" maxlength="255" value="<?= e($row['project_url']) ?>">
         </div>
         <div>

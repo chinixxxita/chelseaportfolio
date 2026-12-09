@@ -515,3 +515,84 @@
   }
   .contact-photo img { inset: 4px; width: calc(100% - 8px); height: calc(100% - 8px); }
 }
+
+
+/* HOMEPAGE SCALE + FULL PROJECT CARD LINKS */
+.hero-word {
+  font-size: clamp(4.5rem, 13vw, 11.5rem);
+  margin-top: 8px;
+  margin-bottom: 0;
+}
+.hero-stage {
+  min-height: 390px;
+  gap: clamp(24px, 4.5vw, 64px);
+}
+.portrait-frame {
+  width: min(100%, 350px);
+}
+@media (max-width: 900px) {
+  .hero-word { font-size: clamp(4rem, 13.5vw, 8.5rem); }
+  .hero-stage { min-height: 360px; }
+  .portrait-frame { width: min(100%, 290px); }
+}
+@media (max-width: 620px) {
+  .hero-word { font-size: 15vw; }
+  .hero-stage { min-height: 0; }
+  .portrait-frame { width: min(76vw, 290px); }
+}
+.project-card-link {
+  display: block;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+.project-card-link:focus-visible {
+  outline: 2px solid var(--rose);
+  outline-offset: 5px;
+}
+.project-card-link .project-art {
+  cursor: pointer;
+}
+.project-card-link h3 { transition: color .2s ease; }
+.project-card-link:hover h3,
+.project-card-link:focus-visible h3 { color: #f1e5dc; }
+.project-visit {
+  display: inline-block;
+  margin-top: 12px;
+  color: var(--rose);
+  font-size: 8px;
+  letter-spacing: .16em;
+}
+.project-card-no-link { cursor: default; }
+
+
+/* HERO SCALE REFINEMENT: reduce the oversized, zoomed-in first impression. */
+.hero-word {
+  font-size: clamp(4.5rem, 12.2vw, 10.2rem);
+  margin-top: 8px;
+  margin-bottom: -54px;
+  letter-spacing: -0.078em;
+}
+.hero-stage {
+  grid-template-columns: minmax(210px, 1fr) minmax(290px, 390px) minmax(120px, .8fr);
+  min-height: 420px;
+  gap: 28px;
+}
+.portrait-frame {
+  width: min(100%, 390px);
+  height: 430px;
+  margin: -22px 0 0;
+}
+.hero-intro { max-width: 320px; }
+.hero h1 { font-size: clamp(2.05rem, 3.3vw, 3rem); }
+
+@media (max-width: 900px) {
+  .hero-word { font-size: clamp(4rem, 13.2vw, 7.5rem); margin-bottom: -35px; }
+  .hero-stage { min-height: 390px; }
+  .portrait-frame { width: min(100%, 360px); height: 390px; margin: -10px 0 0; }
+}
+@media (max-width: 620px) {
+  .hero-word { font-size: 14.2vw; margin: 14px 0 -2px; }
+  .hero-stage { min-height: 0; }
+  .portrait-frame { width: min(100%, 340px); height: 350px; margin: 0 auto; }
+}

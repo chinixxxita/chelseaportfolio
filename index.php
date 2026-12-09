@@ -61,16 +61,27 @@ $profileImage = !empty($me['profile_image']) && is_file(__DIR__ . '/' . $me['pro
         <div class="project-grid">
             <?php foreach ($projectRows as $i => $p): ?>
             <article class="project-card">
-                <div class="project-heading"><span><?= sprintf('%02d', $i + 1) ?></span><span><?= e($p['project_date'] ? date('Y', strtotime($p['project_date'])) : 'SELECTED WORK') ?></span></div>
-                <a class="project-art art-<?= $i % 3 ?>" href="<?= $p['project_url'] ? e($p['project_url']) : '#contact' ?>" <?= $p['project_url'] ? 'target="_blank" rel="noopener"' : '' ?>>
-                    <span class="art-index">PROJECT / <?= sprintf('%02d', $i + 1) ?></span>
-                    <strong><?= e($p['title']) ?></strong>
-                    <span class="art-caption"><?= e($p['tech_stack'] ?: 'CREATIVE DEVELOPMENT') ?></span>
-                    <span class="art-orbit" aria-hidden="true"></span>
+                <?php if (!empty($p['project_url'])): ?>
+                <a class="project-card-link" href="<?= e($p['project_url']) ?>" target="_blank" rel="noopener noreferrer" aria-label="View <?= e($p['title']) ?> project (opens in a new tab)">
+                <?php else: ?>
+                <div class="project-card-link project-card-no-link">
+                <?php endif; ?>
+                    <div class="project-heading"><span><?= sprintf('%02d', $i + 1) ?></span><span><?= e($p['project_date'] ? date('Y', strtotime($p['project_date'])) : 'SELECTED WORK') ?></span></div>
+                    <div class="project-art art-<?= $i % 3 ?>">
+                        <span class="art-index">PROJECT / <?= sprintf('%02d', $i + 1) ?></span>
+                        <strong><?= e($p['title']) ?></strong>
+                        <span class="art-caption"><?= e($p['tech_stack'] ?: 'CREATIVE DEVELOPMENT') ?></span>
+                        <span class="art-orbit" aria-hidden="true"></span>
+                    </div>
+                    <h3><?= e($p['title']) ?></h3>
+                    <?php if ($p['description']): ?><p><?= e($p['description']) ?></p><?php endif; ?>
+                    <?php if ($p['tech_stack']): ?><div class="project-tags"><?php foreach (array_filter(array_map('trim', explode(',', $p['tech_stack']))) as $t): ?><span><?= e($t) ?></span><?php endforeach; ?></div><?php endif; ?>
+                    <?php if (!empty($p['project_url'])): ?><span class="project-visit">VIEW PROJECT ↗</span><?php endif; ?>
+                <?php if (!empty($p['project_url'])): ?>
                 </a>
-                <h3><?= e($p['title']) ?></h3>
-                <?php if ($p['description']): ?><p><?= e($p['description']) ?></p><?php endif; ?>
-                <?php if ($p['tech_stack']): ?><div class="project-tags"><?php foreach (array_filter(array_map('trim', explode(',', $p['tech_stack']))) as $t): ?><span><?= e($t) ?></span><?php endforeach; ?></div><?php endif; ?>
+                <?php else: ?>
+                </div>
+                <?php endif; ?>
             </article>
             <?php endforeach; ?>
         </div><?php endif; ?>

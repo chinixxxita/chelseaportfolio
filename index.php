@@ -25,17 +25,16 @@ $profileImage = !empty($me['profile_image']) && is_file(__DIR__ . '/' . $me['pro
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#100d0d">
-    <title><?= e($me['full_name']) ?> | Creative Portfolio</title>
+    <title><?= e($me['full_name']) ?></title>
     <link rel="stylesheet" href="style.css?v=20261209-no-social-links">
 </head>
 <body>
 <header class="hero" id="top">
-    <div class="wrap hero-topline"><span><?= e($me['title'] ?: 'UI / UX & WEB DESIGNER') ?></span><span>CREATIVE PORTFOLIO</span></div>
+    <div class="wrap hero-topline"><span><?= e($me['title'] ?: 'UI / UX & WEB DESIGNER') ?></span><span>WELCOME</span></div>
     <div class="wrap hero-main">
-        <div class="hero-word" aria-hidden="true">PORTFOLIO</div>
+        <div class="hero-word">Hi, I'm</div>
         <div class="hero-stage">
             <div class="hero-intro">
-                <p class="eyebrow">HELLO, I'M</p>
                 <h1><?= e($me['full_name']) ?></h1>
                 <p class="role"><?= e($me['title']) ?></p>
                 <p class="summary"><?= nl2br(e($me['summary'])) ?></p>

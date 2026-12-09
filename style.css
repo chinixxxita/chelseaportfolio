@@ -634,7 +634,8 @@
     min-height: 400px;
     gap: clamp(28px, 5vw, 48px);
   }
-  .portrait-frame { width: min(100%, 300px); margin: 0; }
+  /* Raise the portrait and its caption away from the bottom divider. */
+  .portrait-frame { width: min(100%, 300px); margin: -26px 0 0; }
   .hero-intro { max-width: none; padding: 12px 0; transform: none; }
 }
 @media (max-width: 620px) {

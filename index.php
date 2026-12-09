@@ -14,7 +14,7 @@ $projectRows = [];
 while ($p = $projects->fetch_assoc()) { $projectRows[] = $p; }
 $experienceRows = [];
 while ($x = $experience->fetch_assoc()) { $experienceRows[] = $x; }
-$profileImage = !empty($me['profile_image']) && is_file(__DIR__ . '/' . $me['profile_image']) ? $me['profile_image'] : '';
+$profileImage = !empty($me['profile_image']) && is_file(__DIR__ . '/' . $me['profile_image']) ? $me['profile_image'] : 'uploads/profile-new-portrait.webp';
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -23,7 +23,7 @@ $profileImage = !empty($me['profile_image']) && is_file(__DIR__ . '/' . $me['pro
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#100d0d">
     <title><?= e($me['full_name']) ?> | Creative Portfolio</title>
-    <link rel="stylesheet" href="style.css?v=20261209-hero-spacing">
+    <link rel="stylesheet" href="style.css?v=20261209-no-social-links">
 </head>
 <body>
 <header class="hero" id="top">

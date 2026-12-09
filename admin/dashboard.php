@@ -3,7 +3,7 @@ require __DIR__ . '/includes/auth.php';
 require_login();
 
 $counts = [];
-foreach (['skills', 'experience', 'projects'] as $t) {
+foreach (['skills', 'experience', 'projects', 'activities'] as $t) {
     $counts[$t] = (int)$conn->query("SELECT COUNT(*) FROM $t")->fetch_row()[0];
 }
 
@@ -33,6 +33,11 @@ require __DIR__ . '/includes/header.php';
         <h2>Projects <span class="count"><?= $counts['projects'] ?></span></h2>
         <p>Showcase the things you have built.</p>
         <a class="btn btn-dark" href="manage_projects.php">Manage</a>
+    </section>
+    <section class="card">
+        <h2>Activities <span class="count"><?= $counts['activities'] ?></span></h2>
+        <p>Manage your activity titles, dates and links separately from projects.</p>
+        <a class="btn btn-dark" href="manage_activities.php">Manage</a>
     </section>
 </div>
 <?php require __DIR__ . '/includes/footer.php'; ?>

@@ -10,6 +10,9 @@ $grouped = [];
 while ($s = $skills->fetch_assoc()) { $grouped[$s['category']][] = $s; }
 $experience = $conn->query('SELECT * FROM experience ORDER BY start_date DESC');
 $projects = $conn->query('SELECT * FROM projects ORDER BY project_date DESC, id DESC');
+$activities = $conn->query('SELECT id, title, activity_date, activity_url FROM activities ORDER BY activity_date DESC, id DESC');
+$activityRows = [];
+while ($a = $activities->fetch_assoc()) { $activityRows[] = $a; }
 $projectRows = [];
 while ($p = $projects->fetch_assoc()) { $projectRows[] = $p; }
 $experienceRows = [];
@@ -52,7 +55,7 @@ $profileImage = !empty($me['profile_image']) && is_file(__DIR__ . '/' . $me['pro
     </div>
     <span class="floral floral-one" aria-hidden="true"></span><span class="floral floral-two" aria-hidden="true"></span>
 </header>
-<nav class="site-nav" aria-label="Sections"><div class="wrap"><a href="#top">Home</a><a href="#projects">Selected Projects</a><a href="#process">My Process</a><a href="#skills">Tools & Skills</a><a href="#experience">Journey</a><a href="#contact">Contact</a></div></nav>
+<nav class="site-nav" aria-label="Sections"><div class="wrap"><a href="#top">Home</a><a href="#projects">Selected Projects</a><a href="#activities">Activities</a><a href="#process">My Process</a><a href="#skills">Tools & Skills</a><a href="#experience">Journey</a><a href="#contact">Contact</a></div></nav>
 
 <section class="projects-section" id="projects">
     <div class="wrap section-frame">
@@ -82,6 +85,22 @@ $profileImage = !empty($me['profile_image']) && is_file(__DIR__ . '/' . $me['pro
                 <?php else: ?>
                 </div>
                 <?php endif; ?>
+            </article>
+            <?php endforeach; ?>
+        </div><?php endif; ?>
+    </div>
+</section>
+
+<section class="activities-section" id="activities">
+    <div class="wrap activities-inner">
+        <div class="section-kicker"><span>BEYOND THE PROJECTS ✦</span><span>ACTIVITIES &amp; MILESTONES</span></div>
+        <div class="activities-heading"><p class="eyebrow">LEARNING, PARTICIPATING, CONNECTING</p><h2>Activities <em>&amp; experiences.</em></h2></div>
+        <?php if (!$activityRows): ?><p class="empty">Activities and milestones will appear here when added in the admin dashboard.</p><?php else: ?>
+        <div class="activity-timeline">
+            <?php foreach ($activityRows as $a): ?>
+            <article class="activity-entry">
+                <time datetime="<?= e($a['activity_date']) ?>"><?= e(date('M d, Y', strtotime($a['activity_date']))) ?></time>
+                <div class="activity-entry-main"><h3><?= e($a['title']) ?></h3><a href="<?= e($a['activity_url']) ?>" class="activity-link">VIEW ACTIVITY <span aria-hidden="true">↗</span></a></div>
             </article>
             <?php endforeach; ?>
         </div><?php endif; ?>
@@ -141,7 +160,7 @@ $profileImage = !empty($me['profile_image']) && is_file(__DIR__ . '/' . $me['pro
     if (reduceMotion) return;
 
     const revealTargets = document.querySelectorAll(
-        '.section-kicker, .project-card, .process-panel, .tools-panel, .tool-group, .journey-inner > div, .journey-entry, .contact-title, .contact-copy, .contact-details, .contact-photo'
+        '.section-kicker, .project-card, .process-panel, .tools-panel, .tool-group, .journey-inner > div, .journey-entry, .activity-entry, .activities-heading, .contact-title, .contact-copy, .contact-details, .contact-photo'
     );
     revealTargets.forEach((element, index) => {
         element.classList.add('reveal');
@@ -171,7 +190,7 @@ $profileImage = !empty($me['profile_image']) && is_file(__DIR__ . '/' . $me['pro
 // Progressive enhancement: reveal content as it enters the viewport.
 (() => {
     const targets = document.querySelectorAll(
-        '.projects-section .section-kicker, .project-card, .process-panel, .tools-panel, .journey-inner > div, .journey-entry, .contact-grid > *'
+        '.projects-section .section-kicker, .project-card, .process-panel, .tools-panel, .journey-inner > div, .journey-entry, .activity-entry, .activities-heading, .contact-grid > *'
     );
     if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     document.body.classList.add('motion-ready');

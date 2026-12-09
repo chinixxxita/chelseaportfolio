@@ -7,6 +7,7 @@ $nav = [
     'skills'        => ['manage_skills.php', 'Skills'],
     'experience'    => ['manage_experience.php', 'Experience'],
     'projects'      => ['manage_projects.php', 'Projects'],
+    'activities'    => ['manage_activities.php', 'Activities'],
 ];
 ?>
 <!DOCTYPE html>

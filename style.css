@@ -643,3 +643,11 @@
   .hero-stage { gap: 22px; }
   .hero-intro { transform: none; padding: 14px 0 10px; }
 }
+
+
+/* DESKTOP/TABLET PORTRAIT HOLDER POSITION: raise the complete circular frame and caption slightly. */
+@media (min-width: 621px) {
+  .hero-stage > .portrait-frame {
+    margin-top: -26px !important;
+  }
+}

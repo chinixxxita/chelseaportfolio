@@ -1,7 +1,7 @@
 <?php
-$DB_HOST = getenv('DB_HOST') ?: '';
-$DB_USER = getenv('DB_USER') ?: '';
-$DB_PASS = getenv('DB_PASS') ?: '';
+$DB_HOST = getenv('DB_HOST') ?: 'gateway01.ap-southeast-1.prod.aws.tidbcloud.com';
+$DB_USER = getenv('DB_USER') ?: 'uq2AqPnXFw624Hv.root';
+$DB_PASS = getenv('DB_PASS') ?: 'e6XhknTZAUT8ZMKj';
 $DB_NAME = getenv('DB_NAME') ?: 'chelseaportfolio';
 $DB_PORT = (int) (getenv('DB_PORT') ?: 4000);
 

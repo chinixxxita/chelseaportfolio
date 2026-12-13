@@ -26,7 +26,7 @@ $profileImage = !empty($me['profile_image']) && is_file(__DIR__ . '/' . $me['pro
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#100d0d">
     <title><?= e($me['full_name']) ?></title>
-    <link rel="stylesheet" href="style.css?v=20261213-compact-clean">
+    <link rel="stylesheet" href="style.css?v=20261213-skills-percent">
 </head>
 <body>
 <header class="hero" id="top">
@@ -123,7 +123,20 @@ $profileImage = !empty($me['profile_image']) && is_file(__DIR__ . '/' . $me['pro
             <?php if (!$grouped): ?><p class="empty">Add your skills in the admin dashboard to show them here.</p><?php else: ?>
             <div class="tool-groups">
                 <?php foreach ($grouped as $cat => $list): ?>
-                <div class="tool-group"><span class="tool-symbol">✳</span><div><strong><?= e($cat) ?></strong><small><?php foreach ($list as $j => $s): ?><?= $j ? ' · ' : '' ?><?= e($s['skill_name']) ?><?php endforeach; ?></small></div></div>
+                <div class="tool-group">
+                    <span class="tool-symbol" aria-hidden="true">✳</span>
+                    <div class="tool-group-content">
+                        <strong><?= e($cat) ?></strong>
+                        <div class="skill-list">
+                            <?php foreach ($list as $s): $percent = max(0, min(100, (int)$s['proficiency'])); ?>
+                            <div class="skill-item">
+                                <div class="skill-item-heading"><span><?= e($s['skill_name']) ?></span><span class="skill-percent"><?= $percent ?>%</span></div>
+                                <div class="skill-progress" role="progressbar" aria-label="<?= e($s['skill_name']) ?> proficiency" aria-valuemin="0" aria-valuemax="100" aria-valuenow="<?= $percent ?>"><span style="width: <?= $percent ?>%"></span></div>
+                            </div>
+                            <?php endforeach; ?>
+                        </div>
+                    </div>
+                </div>
                 <?php endforeach; ?>
             </div><?php endif; ?>
             <p class="more-tools">& MORE THINGS I LOVE LEARNING</p>

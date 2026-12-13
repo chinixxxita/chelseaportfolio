@@ -1,5 +1,4 @@
 <?php
-// Shared helpers: session, access control, flash messages, CSRF, validation
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
@@ -14,14 +13,12 @@ function redirect($url) {
     exit;
 }
 
-// Access control: call at the very top of every protected page
 function require_login() {
     if (empty($_SESSION['admin_id'])) {
         redirect('login.php');
     }
 }
 
-// Session flash messages (shown once)
 function flash($type, $message) {
     $_SESSION['flash'] = ['type' => $type, 'msg' => $message];
 }
@@ -31,7 +28,6 @@ function get_flash() {
     return $f;
 }
 
-// Remember submitted values when validation fails
 function keep_old(array $data) {
     $_SESSION['old'] = $data;
 }
@@ -41,7 +37,6 @@ function take_old() {
     return $o;
 }
 
-// CSRF token (used for forms and delete links)
 function csrf_token() {
     if (empty($_SESSION['csrf'])) {
         $_SESSION['csrf'] = bin2hex(random_bytes(32));

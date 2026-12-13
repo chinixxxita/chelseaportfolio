@@ -1,5 +1,4 @@
 <?php
-// Expects: $page_title (string), $active (string)
 $flash = get_flash();
 $nav = [
     'dashboard'     => ['dashboard.php', 'Dashboard'],

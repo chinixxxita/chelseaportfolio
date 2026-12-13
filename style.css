@@ -10,7 +10,7 @@
 @media(max-width:900px){.wrap{padding-left:24px;padding-right:24px}.hero-stage{grid-template-columns:minmax(190px,.9fr) minmax(260px,1fr);gap:22px;min-height:390px}.portrait-frame{grid-column:2;grid-row:1;height:390px}.hero-intro{grid-column:1;grid-row:1}.hero-note{display:none}.hero-word{font-size:16vw;margin-bottom:-28px}.contact-grid{grid-template-columns:1fr 1fr}.contact-photo{grid-column:2;grid-row:1 / span 2;height:220px}.project-art{height:175px}.journey-inner{gap:35px}}
 @media(max-width:620px){.wrap{padding-left:17px;padding-right:17px}.hero-topline,.hero-bottom{font-size:8px}.hero-word{font-size:15.8vw;letter-spacing:-.085em;margin:18px 0 -5px}.hero-stage{display:flex;flex-direction:column;align-items:stretch;gap:12px}.hero-intro{max-width:none;padding:15px 0 8px}.hero h1{font-size:2.7rem}.summary{max-width:55ch}.portrait-frame{width:min(100%,390px);height:390px;align-self:center}.hero-bottom{margin-top:15px}.site-nav .wrap{gap:12px 18px;padding-top:12px;padding-bottom:12px}.site-nav a{font-size:8px}.section-kicker{font-size:8px;padding:13px 11px}.project-grid{grid-template-columns:1fr}.project-card{border-right:0;padding:14px}.project-art{height:210px}.split-grid{grid-template-columns:1fr}.process-panel{border-right:0;border-bottom:1px solid var(--line)}.process-panel,.tools-panel{padding:22px 18px}.tool-groups{grid-template-columns:1fr 1fr}.journey-section{padding:42px 0}.journey-inner{grid-template-columns:1fr;gap:28px}.journey-entry{grid-template-columns:70px 1fr;gap:12px}.contact-grid{grid-template-columns:1fr 1fr;gap:15px}.contact-title{grid-column:1}.contact-copy{grid-column:1}.contact-details{grid-column:1 / -1}.contact-photo{grid-column:2;grid-row:1 / span 2;height:210px}.site-foot .wrap{justify-content:center;flex-wrap:wrap;text-align:center}}
 
-/* Editorial portrait treatment: no rectangular profile card or frame. */
+
 .hero-word{position:relative;z-index:1;margin-bottom:-92px;}
 .hero-stage{grid-template-columns:minmax(230px,1fr) minmax(330px,460px) minmax(150px,1fr);min-height:510px;gap:26px;}
 .portrait-frame{z-index:2;align-self:center;width:min(100%,460px);height:510px;margin:-54px 0 0;overflow:visible;background:transparent;border:0;border-radius:0;box-shadow:none;filter:drop-shadow(0 22px 32px rgba(0,0,0,.24));}
@@ -18,7 +18,7 @@
 .portrait-frame img{width:100%;height:100%;object-fit:cover;object-position:center 17%;border:0;border-radius:0;filter:saturate(.82) contrast(1.035);-webkit-mask-image:radial-gradient(ellipse 49% 51% at 50% 46%,#000 65%,rgba(0,0,0,.92) 76%,transparent 100%);mask-image:radial-gradient(ellipse 49% 51% at 50% 46%,#000 65%,rgba(0,0,0,.92) 76%,transparent 100%);}
 .portrait-frame figcaption{left:50%;bottom:17px;transform:translateX(-50%);width:max-content;max-width:90%;text-align:center;font-size:8px;letter-spacing:.16em;color:rgba(240,223,211,.82);text-shadow:0 2px 10px #100d0d;}
 .portrait-placeholder{height:100%;background:radial-gradient(ellipse at 50% 38%,#59252d 0,rgba(33,20,22,.78) 48%,transparent 75%);}
-/* The secondary contact portrait follows the same frameless editorial language. */
+
 .contact-photo{height:190px;border:0;background:transparent;overflow:visible;}
 .contact-photo img{object-fit:cover;object-position:center 16%;border:0;-webkit-mask-image:radial-gradient(ellipse 49% 51% at 50% 48%,#000 66%,transparent 100%);mask-image:radial-gradient(ellipse 49% 51% at 50% 48%,#000 66%,transparent 100%);}
 @media(max-width:900px){
@@ -37,7 +37,7 @@
 }
 
 
-/* Motion system: elegant entrance, floating portrait, and scroll reveals. */
+
 @keyframes heroRise{from{opacity:0;transform:translate3d(0,24px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
 @keyframes portraitFloat{0%,100%{transform:translate3d(0,0,0) rotate(0deg)}50%{transform:translate3d(0,-11px,0) rotate(.35deg)}}
 @keyframes portraitGlow{0%,100%{opacity:.28;transform:scale(.96)}50%{opacity:.58;transform:scale(1.04)}}
@@ -66,7 +66,7 @@
 .journey-entry:hover{transform:translateX(5px)}
 .contact-photo img{transition:transform .7s ease,filter .7s ease}
 .contact-photo:hover img{transform:scale(1.045);filter:saturate(.95)}
-/* Scroll-in effects are enabled only after JavaScript adds .motion-ready. */
+
 .motion-ready .reveal{opacity:0;transform:translate3d(0,24px,0);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1);transition-delay:var(--reveal-delay,0ms)}
 .motion-ready .reveal.is-visible{opacity:1;transform:translate3d(0,0,0)}
 .motion-ready .reveal-left{transform:translate3d(-24px,0,0)}
@@ -77,7 +77,7 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.motion-ready .reveal{opacity:1!important;transform:none!important}}
 
 
-/* Motion system: elegant portrait movement, gentle hover details, and scroll reveals. */
+
 @keyframes portrait-float {
   0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
   50% { transform: translate3d(0, -12px, 0) rotate(.35deg); }
@@ -129,7 +129,7 @@
 .site-nav a { position: relative; }
 .site-nav a::after { content: ''; position: absolute; left: 0; right: 100%; bottom: -5px; height: 1px; background: var(--rose); transition: right .3s ease; }
 .site-nav a:hover::after { right: 0; }
-/* Scroll reveals are enabled by JS; without JS all content remains visible. */
+
 .motion-ready .reveal-on-scroll { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
 .motion-ready .reveal-on-scroll.is-visible { opacity: 1; transform: translateY(0); }
 @media (prefers-reduced-motion: reduce) {
@@ -142,7 +142,7 @@
 }
 
 
-/* HERO PORTRAIT HOLDER — redesigned as a framed editorial arch */
+
 @keyframes portrait-holder-drift {
   0%, 100% { transform: translate3d(0, 0, 0); }
   50% { transform: translate3d(0, -10px, 0); }
@@ -242,7 +242,7 @@
 }
 
 
-/* CIRCULAR BURGUNDY PORTRAIT — left-aligned hero composition */
+
 @keyframes circle-portrait-float {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-9px); }
@@ -353,7 +353,7 @@
   .portrait-frame, .portrait-frame::before, .portrait-frame::after { animation: none !important; }
 }
 
-/* VISIBILITY FIX: make the burgundy portrait glow clearly visible */
+
 .portrait-frame {
   position: relative;
   isolation: isolate;
@@ -398,7 +398,7 @@
 }
 
 
-/* CONTACT PORTRAIT: keep its existing far-right placement, but use a full circle and visible burgundy halo. */
+
 .contact-photo {
   position: relative;
   isolation: isolate;
@@ -475,8 +475,7 @@
 }
 
 
-/* CONTACT PORTRAIT FIX — only affects the small portrait in the Contact section.
-   Keep the source image sharp, crop it cleanly to a true circle, and preserve the glow. */
+
 .contact-section {
   padding-top: 52px;
   padding-bottom: 48px;
@@ -517,7 +516,7 @@
 }
 
 
-/* HOMEPAGE SCALE + FULL PROJECT CARD LINKS */
+
 .hero-word {
   font-size: clamp(4.5rem, 13vw, 11.5rem);
   margin-top: 8px;
@@ -566,7 +565,7 @@
 .project-card-no-link { cursor: default; }
 
 
-/* HERO SCALE REFINEMENT: reduce the oversized, zoomed-in first impression. */
+
 .hero-word {
   font-size: clamp(4.5rem, 12.2vw, 10.2rem);
   margin-top: 8px;
@@ -597,7 +596,7 @@
   .portrait-frame { width: min(100%, 340px); height: 350px; margin: 0 auto; }
 }
 
-/* FINAL HERO BALANCE: align the title and introduction, while preserving portrait size. */
+
 @media (min-width: 901px) {
   .hero-word {
     font-size: clamp(4.4rem, 11.4vw, 9.6rem);
@@ -634,7 +633,7 @@
     min-height: 400px;
     gap: clamp(28px, 5vw, 48px);
   }
-  /* Raise the portrait and its caption away from the bottom divider. */
+  
   .portrait-frame { width: min(100%, 300px); margin: -26px 0 0; }
   .hero-intro { max-width: none; padding: 12px 0; transform: none; }
 }
@@ -645,7 +644,7 @@
 }
 
 
-/* DESKTOP/TABLET PORTRAIT HOLDER POSITION: raise the complete circular frame and caption slightly. */
+
 @media (min-width: 621px) {
   .hero-stage > .portrait-frame {
     margin-top: -26px !important;
@@ -653,12 +652,425 @@
 }
 
 
-/* ACTIVITIES — compact editorial timeline, separate from projects */
+
 .activities-section{padding:clamp(4rem,8vw,7rem) 0;background:#151010;border-top:1px solid rgba(223,200,183,.16);border-bottom:1px solid rgba(223,200,183,.16)}
 .activities-inner{max-width:1100px}.activities-section .section-kicker{display:flex;justify-content:space-between;gap:1rem;color:#bd7d83;font-size:.65rem;letter-spacing:.16em}.activities-heading{margin:3rem 0 2.5rem}.activities-heading h2{font:400 clamp(2.4rem,5vw,4.5rem)/1.08 Georgia,serif;color:#dfc8b7;margin:.5rem 0}.activities-heading h2 em{color:#bd7d83;font-weight:400}.activity-timeline{border-top:1px solid rgba(223,200,183,.2)}.activity-entry{display:grid;grid-template-columns:minmax(130px, .32fr) 1fr;gap:2rem;padding:1.5rem .2rem;border-bottom:1px solid rgba(223,200,183,.17);align-items:center}.activity-entry time{font-size:.78rem;letter-spacing:.08em;color:#bd9da0}.activity-entry-main{display:flex;align-items:center;justify-content:space-between;gap:1.5rem}.activity-entry h3{font:400 clamp(1.15rem,2vw,1.55rem)/1.3 Georgia,serif;color:#eee0d4;margin:0}.activity-link{color:#dfc8b7;text-decoration:none;font-size:.65rem;letter-spacing:.12em;white-space:nowrap;border-bottom:1px solid #9b4a58;padding-bottom:.35rem}.activity-link:hover{color:#bd7d83}.activity-link span{margin-left:.4rem}.activity-admin-link{color:#dfc8b7}@media(max-width:600px){.activity-entry{grid-template-columns:1fr;gap:.55rem;padding:1.2rem 0}.activity-entry-main{align-items:flex-start;flex-direction:column;gap:.7rem}.activities-section .section-kicker{flex-direction:column}}
 
 
-/* CENTER THE PERSONALIZED HERO GREETING ON DESKTOP */
+
 @media (min-width: 901px) {
   .hero-word { text-align: center; }
+}
+
+
+:root {
+  font-size: 94%;
+}
+
+body {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.wrap {
+  width: min(1160px, 100%);
+  padding-left: 30px;
+  padding-right: 30px;
+}
+
+.hero-topline {
+  padding-top: 20px;
+}
+
+.hero-word {
+  font-size: clamp(4rem, 9.8vw, 8.2rem);
+  margin-top: 8px;
+  margin-bottom: -8px;
+}
+
+.hero-stage {
+  min-height: 370px;
+  gap: clamp(30px, 5vw, 62px);
+}
+
+.portrait-frame {
+  width: min(100%, 320px);
+}
+
+.hero-intro {
+  max-width: 470px;
+  padding-top: 10px;
+  padding-bottom: 14px;
+}
+
+.hero h1 {
+  font-size: clamp(1.9rem, 2.8vw, 2.65rem);
+  margin-bottom: 10px;
+}
+
+.role {
+  font-size: 12px;
+  margin-bottom: 14px;
+}
+
+.summary {
+  font-size: 12px;
+  margin-bottom: 18px;
+}
+
+.availability {
+  padding: 10px 14px;
+  font-size: 8px;
+}
+
+.hero-note {
+  font-size: 8px;
+}
+
+.hero-bottom {
+  padding-top: 13px;
+  padding-bottom: 15px;
+}
+
+.site-nav .wrap {
+  gap: clamp(14px, 2.4vw, 28px);
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+.site-nav a {
+  font-size: 8px;
+}
+
+.projects-section {
+  padding-top: 24px;
+}
+
+.section-kicker {
+  padding: 14px 16px;
+  font-size: 8px;
+}
+
+.project-card {
+  padding: 13px;
+}
+
+.project-art {
+  height: 175px;
+  padding: 20px;
+}
+
+.project-heading {
+  font-size: 14px;
+  margin-bottom: 9px;
+}
+
+.project-card h3 {
+  font-size: 16px;
+  margin-top: 11px;
+}
+
+.project-card > p {
+  font-size: 10px;
+}
+
+.project-tags span {
+  padding: 4px 7px;
+  font-size: 7px;
+}
+
+.process-panel,
+.tools-panel {
+  padding: 21px 23px 25px;
+}
+
+.split-section h2 {
+  font-size: 22px;
+  margin-bottom: 16px;
+}
+
+.process-list li {
+  grid-template-columns: 38px 1fr;
+  gap: 10px;
+  padding: 7px 0;
+}
+
+.process-list b {
+  font-size: 19px;
+}
+
+.process-list p,
+.tool-group small {
+  font-size: 9px;
+}
+
+.tool-group {
+  min-height: 58px;
+  padding: 9px;
+}
+
+.journey-section {
+  padding: 52px 0;
+}
+
+.journey-inner {
+  gap: 6vw;
+}
+
+.journey-inner h2 {
+  font-size: clamp(1.8rem, 3.4vw, 2.9rem);
+}
+
+.journey-entry {
+  grid-template-columns: 78px 1fr;
+  gap: 16px;
+  padding: 15px 0;
+}
+
+.journey-entry h3 {
+  font-size: 17px;
+}
+
+.journey-entry p {
+  font-size: 10px;
+}
+
+.contact-section {
+  padding: 42px 0 32px;
+}
+
+.contact-grid {
+  grid-template-columns: 1.1fr 1fr 1fr 130px;
+  gap: 18px;
+}
+
+.contact-title h2 {
+  font-size: clamp(1.65rem, 2.6vw, 2.25rem);
+}
+
+.contact-title em {
+  font-size: clamp(2.2rem, 3.4vw, 3.3rem);
+}
+
+.contact-copy h3,
+.contact-copy p,
+.contact-details p {
+  font-size: 9px;
+}
+
+.contact-photo {
+  width: 130px;
+  height: 130px;
+  flex-basis: 130px;
+}
+
+.activities-section {
+  padding: clamp(3rem, 6vw, 4.8rem) 0;
+}
+
+.activities-heading {
+  margin: 2.2rem 0 1.8rem;
+}
+
+.activities-heading h2 {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+}
+
+.activity-entry {
+  grid-template-columns: minmax(115px, .32fr) 1fr;
+  gap: 1.5rem;
+  padding: 1.2rem .2rem;
+}
+
+.activity-entry h3 {
+  font-size: clamp(1.05rem, 1.7vw, 1.35rem);
+}
+
+@media (min-width: 901px) {
+  .hero-word {
+    font-size: clamp(4rem, 9.2vw, 7.8rem);
+    text-align: center;
+    margin-bottom: -8px;
+  }
+
+  .hero-stage {
+    grid-template-columns: minmax(270px, 350px) minmax(0, 1fr);
+    min-height: 370px;
+    gap: clamp(34px, 5vw, 68px);
+  }
+
+  .hero-stage > .portrait-frame {
+    width: min(100%, 320px);
+    margin-top: -18px !important;
+  }
+
+  .hero-intro {
+    transform: translateY(-10px);
+  }
+}
+
+@media (min-width: 621px) and (max-width: 900px) {
+  .wrap {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  .hero-word {
+    font-size: clamp(3.8rem, 10vw, 6.4rem);
+  }
+
+  .hero-stage {
+    grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
+    min-height: 340px;
+    gap: 26px;
+  }
+
+  .hero-stage > .portrait-frame {
+    width: min(100%, 265px);
+    margin-top: -18px !important;
+  }
+
+  .hero h1 {
+    font-size: clamp(1.7rem, 3vw, 2.2rem);
+  }
+
+  .contact-grid {
+    grid-template-columns: 1fr 1fr 1fr 115px;
+    gap: 14px;
+  }
+
+  .contact-photo {
+    width: 115px;
+    height: 115px;
+    flex-basis: 115px;
+  }
+}
+
+@media (max-width: 620px) {
+  :root {
+    font-size: 92%;
+  }
+
+  .wrap {
+    padding-left: 19px;
+    padding-right: 19px;
+  }
+
+  .hero-topline {
+    padding-top: 17px;
+  }
+
+  .hero-word {
+    font-size: clamp(3.3rem, 13.2vw, 5rem);
+    margin: 14px 0 0;
+  }
+
+  .hero-stage {
+    gap: 19px;
+  }
+
+  .portrait-frame {
+    width: min(72vw, 265px);
+  }
+
+  .hero-intro {
+    padding: 12px 0 8px;
+  }
+
+  .hero h1 {
+    font-size: clamp(1.8rem, 8vw, 2.25rem);
+  }
+
+  .site-nav .wrap {
+    gap: 12px 18px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  .site-nav a {
+    font-size: 7px;
+  }
+
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .project-card {
+    padding: 14px;
+  }
+
+  .project-art {
+    height: 165px;
+  }
+
+  .split-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .process-panel,
+  .tools-panel {
+    padding: 20px 18px 22px;
+  }
+
+  .process-panel {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .journey-section {
+    padding: 42px 0;
+  }
+
+  .journey-inner {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+
+  .journey-entry {
+    grid-template-columns: 68px 1fr;
+    gap: 12px;
+  }
+
+  .contact-section {
+    padding: 34px 0 28px;
+  }
+
+  .contact-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .contact-title,
+  .contact-copy {
+    grid-column: 1 / -1;
+  }
+
+  .contact-details {
+    align-self: center;
+  }
+
+  .contact-photo {
+    grid-column: 2;
+    grid-row: 3;
+    width: 108px;
+    height: 108px;
+    justify-self: end;
+  }
+
+  .activities-section {
+    padding: 2.8rem 0;
+  }
+
+  .activities-heading {
+    margin: 1.8rem 0 1.4rem;
+  }
+
+  .activities-heading h2 {
+    font-size: clamp(1.9rem, 8vw, 2.5rem);
+  }
+
+  .activity-entry {
+    gap: .45rem;
+    padding: 1rem 0;
+  }
 }

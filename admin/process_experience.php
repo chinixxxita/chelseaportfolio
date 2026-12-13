@@ -4,7 +4,6 @@ require_login();
 
 $back = 'manage_experience.php';
 
-// ---- Delete ----
 if ($_SERVER['REQUEST_METHOD'] === 'GET' && ($_GET['action'] ?? '') === 'delete') {
     $id = (int)($_GET['id'] ?? 0);
     if ($id < 1 || !csrf_check($_GET['token'] ?? '')) {
@@ -23,7 +22,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET' && ($_GET['action'] ?? '') === 'delete'
     redirect($back);
 }
 
-// ---- Add / Update ----
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     redirect($back);
 }

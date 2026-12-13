@@ -24,7 +24,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $_SESSION['admin_user'] = $user['username'];
             redirect('dashboard.php');
         }
-        usleep(300000); // small delay to slow down guessing
+        usleep(300000);
         $error = 'Invalid username or password.';
     }
 }

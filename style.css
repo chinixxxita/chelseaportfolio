@@ -1144,3 +1144,48 @@ body {
     gap: 9px;
   }
 }
+
+/* Hero introduction refinement */
+@media (min-width: 901px) {
+  .hero-intro {
+    max-width: 680px;
+    width: 100%;
+    padding: 24px 0 28px;
+  }
+
+  .hero-intro .summary {
+    max-width: 58ch;
+    font-size: 13.5px;
+    line-height: 1.85;
+    margin-bottom: 26px;
+  }
+
+  .hero-intro .role {
+    margin-bottom: 16px;
+  }
+
+  .hero-stage {
+    column-gap: clamp(38px, 5vw, 72px);
+  }
+}
+
+@media (min-width: 621px) and (max-width: 900px) {
+  .hero-intro {
+    max-width: none;
+    width: 100%;
+  }
+
+  .hero-intro .summary {
+    max-width: 48ch;
+    font-size: 12.5px;
+    line-height: 1.75;
+  }
+}
+
+@media (max-width: 620px) {
+  .hero-intro .summary {
+    max-width: 62ch;
+    font-size: 13px;
+    line-height: 1.75;
+  }
+}

@@ -4,7 +4,7 @@ require_login();
 
 $back = 'manage_skills.php';
 
-if ($_SERVER['REQUEST_METHOD'] === 'GET' && ($_GET['action'] ?? '') === 'delete') {
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'delete')  {
     $id = (int)($_GET['id'] ?? 0);
     if ($id < 1 || !csrf_check($_GET['token'] ?? '')) {
         flash('error', 'Invalid delete request.');

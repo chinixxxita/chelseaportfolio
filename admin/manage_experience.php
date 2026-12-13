@@ -26,8 +26,13 @@ require __DIR__ . '/includes/header.php';
             <td data-label="Period"><?= e(date('M Y', strtotime($r['start_date']))) ?> &ndash; <?= $r['end_date'] ? e(date('M Y', strtotime($r['end_date']))) : 'Present' ?></td>
             <td data-label="Actions" class="actions">
                 <a class="btn btn-small" href="experience_form.php?id=<?= (int)$r['id'] ?>">Edit</a>
-                <a class="btn btn-small btn-danger" href="process_experience.php?action=delete&amp;id=<?= (int)$r['id'] ?>&amp;token=<?= e($token) ?>"
-                   onclick="return confirm('Are you sure you want to delete this entry?');">Delete</a>
+                <form action="process_experience.php" method="POST" style="display:inline;"
+      onsubmit="return confirm('Are you sure you want to delete this entry?');">
+    <input type="hidden" name="action" value="delete">
+    <input type="hidden" name="id" value="<?= (int)$r['id'] ?>">
+    <input type="hidden" name="token" value="<?= e($token) ?>">
+    <button type="submit" class="btn btn-small btn-danger">Delete</button>
+</form>
             </td>
         </tr>
     <?php endwhile; ?>

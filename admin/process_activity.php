@@ -2,9 +2,9 @@
 require __DIR__ . '/includes/auth.php';
 require_login();
 $back = 'manage_activities.php';
-if ($_SERVER['REQUEST_METHOD'] === 'GET' && ($_GET['action'] ?? '') === 'delete') {
-    $id = (int)($_GET['id'] ?? 0);
-    if ($id < 1 || !csrf_check($_GET['token'] ?? '')) { flash('error', 'Invalid delete request.'); redirect($back); }
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'delete') {
+    $id = (int)($_POST['id'] ?? 0);
+    if ($id < 1 || !csrf_check($_POST['token'] ?? '')) { flash('error', 'Invalid delete request.'); redirect($back); }
     $stmt = $conn->prepare('DELETE FROM activities WHERE id = ?'); $stmt->bind_param('i', $id); $stmt->execute();
     flash($stmt->affected_rows ? 'success' : 'error', $stmt->affected_rows ? 'Activity deleted.' : 'Activity not found.'); redirect($back);
 }

@@ -12,7 +12,13 @@ require __DIR__ . '/includes/header.php';
 <thead><tr><th>Activity title</th><th>Date</th><th>Link</th><th>Actions</th></tr></thead><tbody>
 <?php if ($res->num_rows === 0): ?><tr><td colspan="4" class="empty">No activities yet.</td></tr><?php endif; ?>
 <?php while ($r = $res->fetch_assoc()): ?>
-<tr><td data-label="Activity title"><?= e($r['title']) ?></td><td data-label="Date"><?= e(date('M d, Y', strtotime($r['activity_date']))) ?></td><td data-label="Link"><a href="<?= e($r['activity_url']) ?>" class="activity-admin-link">Open link</a></td><td data-label="Actions" class="actions"><a class="btn btn-small" href="activity_form.php?id=<?= (int)$r['id'] ?>">Edit</a> <a class="btn btn-small btn-danger" href="process_activity.php?action=delete&amp;id=<?= (int)$r['id'] ?>&amp;token=<?= e($token) ?>" onclick="return confirm('Delete this activity?');">Delete</a></td></tr>
+<tr><td data-label="Activity title"><?= e($r['title']) ?></td><td data-label="Date"><?= e(date('M d, Y', strtotime($r['activity_date']))) ?></td><td data-label="Link"><a href="<?= e($r['activity_url']) ?>" class="activity-admin-link">Open link</a></td><td data-label="Actions" class="actions"><form action="process_activity.php" method="POST" style="display:inline;"
+      onsubmit="return confirm('Delete this activity?');">
+    <input type="hidden" name="action" value="delete">
+    <input type="hidden" name="id" value="<?= (int)$r['id'] ?>">
+    <input type="hidden" name="token" value="<?= e($token) ?>">
+    <button type="submit" class="btn btn-small btn-danger">Delete</button>
+</form>
 <?php endwhile; ?>
 </tbody></table></div>
 <?php require __DIR__ . '/includes/footer.php'; ?>
